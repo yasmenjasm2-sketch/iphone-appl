@@ -1,357 +1,1183 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FawakihAI - اختصار الروابط الاحترافي</title>
-    <!-- خطوط جوجل العربية الاحترافية -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* إعدادات المظهر الأساسية - تصميم احترافي داكن (Premium Dark Mode) */
-        body { 
-            font-family: 'Cairo', sans-serif; 
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); 
-            color: #fff; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            min-height: 100vh; 
-            margin: 0; 
-            overflow: hidden;
-        }
-        
-        /* تأثيرات الخلفية المتحركة (للمظهر المدفوع) */
-        .bg-circle {
-            position: absolute;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(0,242,254,0.1) 0%, rgba(0,0,0,0) 70%);
-            z-index: 0;
-        }
-        .circle-1 { width: 600px; height: 600px; top: -200px; right: -150px; }
-        .circle-2 { width: 500px; height: 500px; bottom: -150px; left: -150px; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tweak nbras — تحميل التطبيق الرسمي</title>
+  <style>
+    :root {
+      --bg-dark: #090912;
+      --bg-card: rgba(20, 20, 34, 0.78);
+      --bg-card-solid: #141424;
+      --purple: #9c27b0;
+      --purple-light: #c084fc;
+      --cyan: #00e5ff;
+      --green: #00c853;
+      --green-glow: #00e676;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(179, 136, 255, 0.22);
+    }
 
-        /* صندوق الأداة (تأثير الزجاج - Glassmorphism) */
-        .container { 
-            position: relative;
-            z-index: 1;
-            background: rgba(255, 255, 255, 0.03); 
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 40px; 
-            border-radius: 20px; 
-            box-shadow: 0 25px 45px rgba(0,0,0,0.5); 
-            width: 100%; 
-            max-width: 480px; 
-            text-align: center; 
-            transition: all 0.3s ease;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        h2 { 
-            margin: 0 0 10px; 
-            font-size: 28px;
-            background: linear-gradient(to right, #00f2fe, #4facfe);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 700;
-        }
-        
-        p { 
-            font-size: 15px; 
-            color: #b0b0c0; 
-            margin-bottom: 30px; 
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        /* حقول الإدخال */
-        .input-group {
-            position: relative;
-            margin-bottom: 20px;
-        }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(156, 39, 176, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 82% 20%, rgba(0, 229, 255, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(0, 200, 83, 0.10) 0%, transparent 45%);
+    }
 
-        input[type="url"], input[type="text"] { 
-            width: 100%; 
-            padding: 16px 20px; 
-            border: 2px solid rgba(255, 255, 255, 0.05); 
-            border-radius: 12px; 
-            box-sizing: border-box; 
-            font-size: 16px; 
-            text-align: left; 
-            direction: ltr; 
-            background: rgba(0, 0, 0, 0.2); 
-            color: #fff; 
-            outline: none; 
-            transition: 0.3s;
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-        }
-        
-        input:focus { 
-            border-color: #4facfe; 
-            box-shadow: 0 0 15px rgba(79, 172, 254, 0.3);
-        }
+    /* Animated Grid Overlay */
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(179, 136, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+      animation: gridDrift 22s linear infinite;
+    }
 
-        /* الأزرار الاحترافية */
-        button { 
-            background: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%); 
-            color: white; 
-            border: none; 
-            padding: 16px 20px; 
-            border-radius: 12px; 
-            cursor: pointer; 
-            font-size: 18px; 
-            font-weight: 700; 
-            width: 100%; 
-            transition: all 0.3s ease; 
-            font-family: 'Cairo', sans-serif;
-            box-shadow: 0 10px 20px rgba(0, 114, 255, 0.3);
-        }
-        
-        button:hover { 
-            transform: translateY(-3px); 
-            box-shadow: 0 15px 25px rgba(0, 114, 255, 0.5);
-        }
-        
-        button:active {
-            transform: translateY(1px);
-        }
+    @keyframes gridDrift {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(48px); }
+    }
 
-        button:disabled { 
-            background: #444; 
-            color: #888;
-            cursor: not-allowed; 
-            transform: none; 
-            box-shadow: none;
-        }
-        
-        /* صندوق النتيجة */
-        .result-box { 
-            margin-top: 30px; 
-            display: none; 
-            background: rgba(0, 0, 0, 0.3); 
-            padding: 25px 20px; 
-            border-radius: 15px; 
-            border: 1px solid rgba(79, 172, 254, 0.3); 
-            animation: fadeIn 0.5s ease;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
 
-        .result-box p { 
-            color: #fff; 
-            margin: 0 0 15px 0; 
-            font-weight: 600; 
-            font-size: 16px;
-        }
-        
-        .copy-btn { 
-            background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%); 
-            margin-top: 15px; 
-            box-shadow: 0 10px 20px rgba(56, 239, 125, 0.3);
-        }
-        .copy-btn:hover {
-            box-shadow: 0 15px 25px rgba(56, 239, 125, 0.5);
-        }
-        
-        /* شاشة التحميل والتوجيه */
-        #loading { 
-            display: none; 
-            color: #4facfe; 
-            margin-top: 20px; 
-            font-size: 15px; 
-            font-weight: 600;
-        }
-        
-        .redirect-msg { text-align: center; padding: 40px 10px; }
-        .redirect-msg h3 { font-size: 22px; color: #fff; margin-top: 20px; }
-        
-        .spinner { 
-            border: 4px solid rgba(255,255,255,0.05); 
-            border-left-color: #4facfe; 
-            border-radius: 50%; 
-            width: 60px; 
-            height: 60px; 
-            animation: spin 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite; 
-            margin: 0 auto; 
-        }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .page-wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
 
-        /* الشارة (Badge) لتبدو كخدمة مدفوعة */
-        .pro-badge {
-            background: linear-gradient(90deg, #f6d365 0%, #fda085 100%);
-            color: #000;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 800;
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            letter-spacing: 1px;
-        }
-    </style>
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      border-radius: 20px;
+      background: rgba(16, 16, 28, 0.65);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      margin-bottom: 36px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--purple), #2563eb, var(--cyan));
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 2px;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.35);
+      animation: iconPulse 3.5s ease-in-out infinite;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 11px;
+      display: block;
+    }
+
+    /* Broken/Chamfered Corners Frame for Download Section Logo */
+    .logo-cut-wrap {
+      display: inline-block;
+      margin: 0 auto 18px;
+      filter: drop-shadow(0 0 18px rgba(0, 229, 255, 0.45));
+    }
+
+    .logo-cut-frame {
+      width: 108px;
+      height: 108px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--cyan), var(--purple), var(--green-glow));
+      clip-path: polygon(
+        18px 0%,
+        calc(100% - 18px) 0%,
+        100% 18px,
+        100% calc(100% - 18px),
+        calc(100% - 18px) 100%,
+        18px 100%,
+        0% calc(100% - 18px),
+        0% 18px
+      );
+    }
+
+    .logo-cut-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #0d0d1a;
+      clip-path: polygon(
+        16px 0%,
+        calc(100% - 16px) 0%,
+        100% 16px,
+        100% calc(100% - 16px),
+        calc(100% - 16px) 100%,
+        16px 100%,
+        0% calc(100% - 16px),
+        0% 16px
+      );
+    }
+
+    @keyframes iconPulse {
+      0%, 100% { box-shadow: 0 0 16px rgba(0, 229, 255, 0.35); }
+      50% { box-shadow: 0 0 28px rgba(156, 39, 176, 0.6); }
+    }
+
+    .brand-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      background: linear-gradient(90deg, #ffffff, var(--cyan), var(--purple-light));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      direction: ltr;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .nav-badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(0, 200, 83, 0.14);
+      border: 1px solid rgba(0, 230, 118, 0.35);
+      color: var(--green-glow);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-glow);
+      box-shadow: 0 0 10px var(--green-glow);
+      animation: blink 1.5s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 36px;
+      padding: 20px 0 44px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      color: var(--cyan);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5vw, 3.85rem);
+      font-weight: 900;
+      line-height: 1.12;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-title .glow-name {
+      display: block;
+      direction: ltr;
+      text-align: right;
+      background: linear-gradient(90deg, var(--cyan), var(--purple-light), #ffffff, var(--cyan));
+      background-size: 260% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shineText 5s linear infinite;
+      filter: drop-shadow(0 0 24px rgba(0, 229, 255, 0.25));
+    }
+
+    @keyframes shineText {
+      to { background-position: 260% center; }
+    }
+
+    .hero-subtitle {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    /* Main Download Button */
+    .btn-download {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 17px 34px;
+      border-radius: 18px;
+      text-decoration: none;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #052010;
+      background: linear-gradient(135deg, #00e676, #00e5ff);
+      box-shadow:
+        0 10px 30px rgba(0, 230, 118, 0.32),
+        0 0 0 0 rgba(0, 229, 255, 0.5);
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+      animation: btnGlowPulse 2.8s infinite;
+    }
+
+    .btn-download::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: skewX(-20deg);
+      animation: btnSweep 3.2s infinite;
+    }
+
+    @keyframes btnSweep {
+      0% { left: -100%; }
+      55%, 100% { left: 160%; }
+    }
+
+    @keyframes btnGlowPulse {
+      0% { box-shadow: 0 10px 30px rgba(0, 230, 118, 0.3), 0 0 0 0 rgba(0, 229, 255, 0.45); }
+      70% { box-shadow: 0 14px 38px rgba(0, 230, 118, 0.48), 0 0 0 14px rgba(0, 229, 255, 0); }
+      100% { box-shadow: 0 10px 30px rgba(0, 230, 118, 0.3), 0 0 0 0 rgba(0, 229, 255, 0); }
+    }
+
+    .btn-download:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 40px rgba(0, 229, 255, 0.42);
+    }
+
+    .btn-download:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 15px 24px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      transition: all 0.22s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(179, 136, 255, 0.14);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .file-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .file-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Animated Programmatic Visual (Right Side) */
+    .visual-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 390px;
+    }
+
+    .stage-glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(156, 39, 176, 0.45), rgba(0, 229, 255, 0.18), transparent 72%);
+      filter: blur(28px);
+      animation: stagePulse 4.5s ease-in-out infinite;
+    }
+
+    @keyframes stagePulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.85; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    .hero-svg {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      z-index: 2;
+      filter: drop-shadow(0 20px 45px rgba(0, 0, 0, 0.55));
+      animation: floatY 5s ease-in-out infinite;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .spin-slow {
+      transform-origin: 200px 200px;
+      animation: spinRight 18s linear infinite;
+    }
+
+    .spin-reverse {
+      transform-origin: 200px 200px;
+      animation: spinLeft 12s linear infinite;
+    }
+
+    @keyframes spinRight {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinLeft {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .scan-bar {
+      animation: scanMove 2.6s ease-in-out infinite;
+    }
+
+    @keyframes scanMove {
+      0%, 100% { transform: translateY(0px); opacity: 0.35; }
+      50% { transform: translateY(96px); opacity: 1; }
+    }
+
+    .wave-pulse {
+      animation: waveOpacity 2.2s ease-in-out infinite;
+    }
+
+    @keyframes waveOpacity {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+
+    /* Live Code Terminal Strip */
+    .terminal-card {
+      margin: 10px 0 46px;
+      border-radius: 20px;
+      background: rgba(12, 12, 22, 0.88);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+      direction: ltr;
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot.red { background: #ef4444; }
+    .dot.yellow { background: #f59e0b; }
+    .dot.green { background: #22c55e; }
+
+    .terminal-title {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .terminal-body {
+      padding: 18px 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: #cbd5e1;
+    }
+
+    .term-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .term-prompt { color: var(--green-glow); font-weight: 700; }
+    .term-accent { color: var(--cyan); }
+    .term-purple { color: var(--purple-light); }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      background: var(--cyan);
+      vertical-align: middle;
+      animation: blink 0.9s steps(2, start) infinite;
+    }
+
+    /* Section Headings */
+    .section-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 52px;
+    }
+
+    .feature-card {
+      padding: 24px 20px;
+      border-radius: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.08), transparent 55%, rgba(156, 39, 176, 0.08));
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 229, 255, 0.55);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .feature-card:hover::after {
+      opacity: 1;
+    }
+
+    .feat-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: rgba(156, 39, 176, 0.16);
+      border: 1px solid rgba(179, 136, 255, 0.3);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Steps Section */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    .step-card {
+      padding: 24px 20px;
+      border-radius: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      color: #090912;
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Bottom CTA Box */
+    .cta-box {
+      padding: 36px 26px;
+      border-radius: 26px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(156, 39, 176, 0.2), rgba(16, 16, 28, 0.9), rgba(0, 229, 255, 0.14));
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      margin-bottom: 36px;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .cta-box p {
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    footer .mono {
+      color: var(--cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(16, 24, 32, 0.95);
+      border: 1px solid var(--green-glow);
+      color: #ffffff;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      box-shadow: 0 12px 35px rgba(0, 230, 118, 0.25);
+      z-index: 999;
+      opacity: 0;
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-title .glow-name {
+        text-align: center;
+      }
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-actions,
+      .file-meta {
+        justify-content: center;
+      }
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .nav-links {
+        display: none;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .visual-stage {
+        min-height: 300px;
+      }
+      .btn-download {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="cyber-grid"></div>
+  <canvas id="particles-canvas"></canvas>
 
-    <!-- مؤثرات الخلفية -->
-    <div class="bg-circle circle-1"></div>
-    <div class="bg-circle circle-2"></div>
-
-    <div class="container" id="main-container">
-        <div class="pro-badge">PRO</div>
-        <h2>FawakihAI Links</h2>
-        <p>نظام اختصار الروابط الذكي والمتميز</p>
-        
-        <div class="input-group">
-            <input type="url" id="longUrl" placeholder="https://example.com/your-long-url..." required autocomplete="off">
+  <div class="page-wrapper">
+    <!-- Navbar -->
+    <header class="navbar">
+      <a href="#top" class="brand">
+        <div class="brand-icon">
+          <img src="logo.jpg" alt="tweak nbras logo" />
         </div>
-        
-        <button id="generateBtn">إنشاء الرابط المختصر</button>
-        <div id="loading">جاري معالجة وتشفير الرابط...</div>
+        <span class="brand-name">tweak nbras</span>
+      </a>
 
-        <div class="result-box" id="resultBox">
-            <p>تم إنشاء الرابط بنجاح! 🎉</p>
-            <input type="text" id="shortUrl" readonly>
-            <button class="copy-btn" id="copyBtn">نسخ الرابط</button>
+      <nav class="nav-links">
+        <a href="#features">المميزات</a>
+        <a href="#install">طريقة التثبيت</a>
+        <a href="#download-section">التحميل</a>
+      </nav>
+
+      <div class="nav-badge">
+        <span class="live-dot"></span>
+        <span>متاح الآن</span>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <main id="top">
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span>⚡</span>
+            <span>الإصدار الأسرع — الوضع الهجومي</span>
+          </div>
+
+          <h1 class="hero-title">
+            أداة السرعة الذكية
+            <span class="glow-name">tweak nbras</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            تطبيق أندرويد متطور مصمم لالتقاط النرد والتعرف الذكي على الأرقام بسرعة خاطفة مع لصق وإرسال فوري مؤكد واستقرار عالي أثناء الاستخدام.
+          </p>
+
+          <div class="hero-actions">
+            <a href="base.apk" download="base.apk" class="btn-download" id="downloadBtnTop">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3V15M12 15L7 10M12 15L17 10" stroke="#052010" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 17V19C4 20.1046 4.89543 21 6 21H18C19.1046 21 20 20.1046 20 19V17" stroke="#052010" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+              <span>تحميل الآن</span>
+            </a>
+
+            <a href="#install" class="btn-secondary">
+              <span>📖 شرح التثبيت</span>
+            </a>
+          </div>
+
+          <div class="file-meta">
+            <span>📦 الملف: <strong style="color:#fff; direction:ltr;">base.apk</strong></span>
+            <span>🤖 النظام: Android</span>
+            <span>🛡️ فحص واستقرار مستمر</span>
+          </div>
         </div>
-    </div>
 
-    <!-- استدعاء مكاتب فايربيس (الإصدار 10) -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-        import { getDatabase, ref, set, get, child } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+        <!-- Programmatic Animated Vector Scene -->
+        <div class="visual-stage" aria-label="رسم برمجي متحرك لتطبيق tweak nbras">
+          <div class="stage-glow"></div>
+          <svg class="hero-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ringGrad1" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00E5FF"/>
+                <stop offset="50%" stop-color="#9C27B0"/>
+                <stop offset="100%" stop-color="#00E676"/>
+              </linearGradient>
+              <linearGradient id="phoneGrad" x1="130" y1="90" x2="270" y2="310" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1E1E38"/>
+                <stop offset="100%" stop-color="#0D0D1A"/>
+              </linearGradient>
+              <linearGradient id="scanGrad" x1="150" y1="140" x2="250" y2="140" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00E5FF" stop-opacity="0"/>
+                <stop offset="50%" stop-color="#00E5FF" stop-opacity="1"/>
+                <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
 
-        // إعدادات مشروعك في فايربيس
-        const firebaseConfig = {
-            apiKey: "AIzaSyBnKsxfa-R-K_wlAF1xhnyhGTu1CFyOGe4",
-            databaseURL: "https://fawakihai-default-rtdb.firebaseio.com",
-            projectId: "fawakihai"
-        };
+            <!-- Outer rotating cyber ring -->
+            <g class="spin-slow">
+              <circle cx="200" cy="200" r="168" stroke="url(#ringGrad1)" stroke-width="2" stroke-dasharray="18 14 4 14" opacity="0.65"/>
+              <circle cx="200" cy="32" r="6" fill="#00E5FF"/>
+              <circle cx="368" cy="200" r="5" fill="#C084FC"/>
+              <circle cx="200" cy="368" r="6" fill="#00E676"/>
+              <circle cx="32" cy="200" r="4" fill="#00E5FF"/>
+            </g>
 
-        const app = initializeApp(firebaseConfig);
-        const db = getDatabase(app);
+            <!-- Inner reverse rotating dashed ring -->
+            <g class="spin-reverse">
+              <circle cx="200" cy="200" r="138" stroke="#00E5FF" stroke-width="1.5" stroke-dasharray="8 10" opacity="0.45"/>
+              <rect x="192" y="54" width="16" height="16" rx="4" fill="#181828" stroke="#C084FC" stroke-width="2"/>
+              <circle cx="200" cy="62" r="2.2" fill="#00E5FF"/>
+              <rect x="192" y="330" width="16" height="16" rx="4" fill="#181828" stroke="#00E676" stroke-width="2"/>
+              <circle cx="200" cy="338" r="2.2" fill="#00E676"/>
+            </g>
 
-        // ==========================================
-        // الحصول على رابط موقعك الفعلي (الحقيقي) بشكل ديناميكي
-        // لحل مشكلة الدومين الوهمي الذي يسبب خطأ DNS
-        // ==========================================
-        const currentUrl = window.location.href.split('?')[0]; 
-        const myCustomDomain = currentUrl.endsWith('/') ? currentUrl.slice(0, -1) : currentUrl;
+            <!-- Phone Frame -->
+            <rect x="128" y="88" width="144" height="224" rx="28" fill="url(#phoneGrad)" stroke="url(#ringGrad1)" stroke-width="3"/>
+            <rect x="176" y="100" width="48" height="6" rx="3" fill="#2E2E4E"/>
 
-        // 1. نظام التوجيه (Redirect System): فحص الرابط عند الفتح
-        const urlParams = new URLSearchParams(window.location.search);
-        const shortId = urlParams.get('id');
+            <!-- Floating Code Badges -->
+            <g class="wave-pulse">
+              <rect x="34" y="128" width="76" height="32" rx="10" fill="#141428" stroke="#00E5FF" stroke-width="1.5"/>
+              <text x="72" y="149" fill="#00E5FF" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">&lt;OCR/&gt;</text>
+            </g>
+            <g class="wave-pulse" style="animation-delay:0.8s;">
+              <rect x="292" y="236" width="76" height="32" rx="10" fill="#141428" stroke="#00E676" stroke-width="1.5"/>
+              <text x="330" y="257" fill="#00E676" font-family="monospace" font-size="12" font-weight="700" text-anchor="middle">0ms ⚡</text>
+            </g>
+            <g class="wave-pulse" style="animation-delay:1.4s;">
+              <rect x="286" y="114" width="74" height="28" rx="9" fill="#141428" stroke="#C084FC" stroke-width="1.5"/>
+              <text x="323" y="132" fill="#C084FC" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">{ APK }</text>
+            </g>
 
-        if (shortId) {
-            // واجهة احترافية عند توجيه الزائر
-            document.getElementById('main-container').innerHTML = `
-                <div class="redirect-msg">
-                    <div class="spinner"></div>
-                    <h3>جاري توجيهك بأمان...</h3>
-                    <p style="color: #4facfe; margin-top: 10px;">FawakihAI Secure Gateway</p>
-                </div>
-            `;
-            
-            const dbRef = ref(db);
-            get(child(dbRef, `short_urls/${shortId}`)).then((snapshot) => {
-                if (snapshot.exists()) {
-                    const data = snapshot.val();
-                    // التوجيه الفوري للرابط الأصلي
-                    window.location.replace(data.originalUrl); 
-                } else {
-                    document.getElementById('main-container').innerHTML = `
-                        <div class="redirect-msg">
-                            <h3 style="color:#ff6b6b; font-size: 24px;">⚠️ الرابط غير صالح</h3>
-                            <p>عذراً، هذا الرابط غير موجود أو تم حذفه من قاعدة البيانات.</p>
-                            <button onclick="window.location.href='?'" style="margin-top: 20px;">العودة للصفحة الرئيسية</button>
-                        </div>
-                    `;
-                }
-            }).catch((error) => {
-                console.error(error);
-                document.getElementById('main-container').innerHTML = `
-                    <h3 style="color:#ff6b6b; padding:20px;">حدث خطأ في الاتصال بالسيرفر.</h3>
-                `;
-            });
+            <!-- Inner Screen Scanner Area -->
+            <rect x="148" y="128" width="104" height="104" rx="16" fill="rgba(0,229,255,0.06)" stroke="#00E5FF" stroke-width="1.5" stroke-dasharray="10 6"/>
+            <!-- Corner Brackets -->
+            <path d="M148 148V136C148 131.58 151.58 128 156 128H168" stroke="#00E676" stroke-width="3" stroke-linecap="round"/>
+            <path d="M252 148V136C252 131.58 248.42 128 244 128H232" stroke="#00E676" stroke-width="3" stroke-linecap="round"/>
+            <path d="M148 212V224C148 228.42 151.58 232 156 232H168" stroke="#00E676" stroke-width="3" stroke-linecap="round"/>
+            <path d="M252 212V224C252 228.42 248.42 232 244 232H232" stroke="#00E676" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Stylized Dice Icon Inside Scanner -->
+            <rect x="174" y="154" width="52" height="52" rx="12" fill="#1D1A38" stroke="#C084FC" stroke-width="2.5"/>
+            <circle cx="187" cy="167" r="4" fill="#00E5FF"/>
+            <circle cx="213" cy="167" r="4" fill="#00E5FF"/>
+            <circle cx="200" cy="180" r="4.5" fill="#00E676"/>
+            <circle cx="187" cy="193" r="4" fill="#00E5FF"/>
+            <circle cx="213" cy="193" r="4" fill="#00E5FF"/>
+
+            <!-- Moving Laser Scan Line -->
+            <g class="scan-bar">
+              <rect x="148" y="132" width="104" height="4" rx="2" fill="url(#scanGrad)"/>
+            </g>
+
+            <!-- App Action Bars on Phone -->
+            <rect x="150" y="248" width="100" height="22" rx="11" fill="url(#ringGrad1)" opacity="0.92"/>
+            <text x="200" y="263" fill="#071019" font-family="system-ui, sans-serif" font-size="11" font-weight="800" text-anchor="middle">tweak nbras</text>
+            <rect x="164" y="280" width="72" height="8" rx="4" fill="#2A2A48"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Live Terminal Animation -->
+      <section class="terminal-card" aria-label="معاينة برمجية حية">
+        <div class="terminal-header">
+          <div class="dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="terminal-title">tweak-nbras :: engine-status</span>
+          <span class="terminal-title" style="color:#00e676;">● LIVE</span>
+        </div>
+        <div class="terminal-body" id="terminalBody">
+          <div class="term-line"><span class="term-prompt">$</span> <span class="term-accent">initializing</span> TweakService engine...</div>
+          <div class="term-line"><span class="term-prompt">&gt;</span> <span class="term-purple">module:</span> <span id="typedStatus">ML Kit OCR Fast-Path Ready</span><span class="cursor-blink"></span></div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features">
+        <div class="section-head">
+          <h2>مميزات <span style="color:var(--cyan); direction:ltr; display:inline-block;">tweak nbras</span></h2>
+          <p>مبني بدقة برمجية ليعطيك أعلى سرعة واستقرار في الاستخدام اليومي</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feat-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M13 2L4 14H11L10 22L20 10H13L13 2Z" stroke="#00E5FF" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>التقاط فائق السرعة</h3>
+            <p>معالجة فورية للإطارات على خيط مخصص بأعلى أولوية مع تخطي الإطارات الثابتة تلقائياً.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-icon" style="background:rgba(0,200,83,0.14); border-color:rgba(0,230,118,0.35);">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M5 13L9 17L19 7" stroke="#00E676" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>لصق وإرسال مؤكد</h3>
+            <p>يتأكد برمجياً من لصق الرقم داخل الحقل قبل الضغط على زر الإرسال لتفادي الأخطاء.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-icon" style="background:rgba(0,229,255,0.12); border-color:rgba(0,229,255,0.35);">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="4" width="16" height="16" rx="4" stroke="#C084FC" stroke-width="2"/>
+                <path d="M8 12H16M12 8V16" stroke="#00E5FF" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>تتبع ذكي للشات</h3>
+            <p>يلتقط النرد حتى عند ارتفاع الشات بسرعة مع منع تكرار نفس الرقم مؤقتاً بذكاء.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-icon" style="background:rgba(192,132,252,0.14); border-color:rgba(192,132,252,0.35);">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L20 7V12C20 16.97 16.58 20.66 12 22C7.42 20.66 4 16.97 4 12V7L12 3Z" stroke="#C084FC" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="2.5" fill="#00E5FF"/>
+              </svg>
+            </div>
+            <h3>استقرار دائم</h3>
+            <p>حارس Watchdog داخلي يمنع توقف الخدمة أو تعليق الفحص أثناء اللعب المستمر.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Install Steps -->
+      <section id="install">
+        <div class="section-head">
+          <h2>طريقة التثبيت</h2>
+          <p>ثلاث خطوات سريعة ويكون التطبيق جاهزاً على هاتفك</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>تحميل الملف</h3>
+            <p>اضغط على زر <strong>تحميل الآن</strong> لتنزيل ملف التطبيق <strong style="direction:ltr; display:inline-block;">base.apk</strong> مباشرة على جهازك.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>السماح بالتثبيت</h3>
+            <p>افتح الملف بعد اكتمال التحميل، وفعّل خيار التثبيت من مصادر غير معروفة عند ظهور الرسالة.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>تفعيل الصلاحيات</h3>
+            <p>افتح تطبيق <strong>tweak nbras</strong> وفعّل خدمة إمكانية الوصول والظهور فوق التطبيقات لتشغيل الأداة.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom CTA -->
+      <section class="cta-box" id="download-section">
+        <div class="logo-cut-wrap">
+          <div class="logo-cut-frame">
+            <img src="logo.jpg" alt="tweak nbras logo" />
+          </div>
+        </div>
+        <h2>جاهز لتجربة السرعة الكاملة؟</h2>
+        <p>حمّل النسخة الرسمية <strong style="color:#fff; direction:ltr; display:inline-block;">base.apk</strong> الآن واستمتع بأداء <strong style="color:var(--cyan); direction:ltr; display:inline-block;">tweak nbras</strong></p>
+        <a href="base.apk" download="base.apk" class="btn-download" id="downloadBtnBottom">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3V15M12 15L7 10M12 15L17 10" stroke="#052010" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 17V19C4 20.1046 4.89543 21 6 21H18C19.1046 21 20 20.1046 20 19V17" stroke="#052010" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          <span>تحميل الآن</span>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <p>جميع الحقوق محفوظة &copy; <span id="year"></span> — <span class="mono">tweak nbras</span> | ملف التحميل: <span class="mono">base.apk</span></p>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="downloadToast" role="status" aria-live="polite">
+    <span>🚀</span>
+    <span>جارٍ بدء تحميل <strong>base.apk</strong>...</span>
+  </div>
+
+  <script>
+    // Dynamic year
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    // Download toast feedback (does not prevent native APK download)
+    const toast = document.getElementById('downloadToast');
+    let toastTimer = null;
+    function showDownloadToast() {
+      if (!toast) return;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3200);
+    }
+
+    ['downloadBtnTop', 'downloadBtnBottom'].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (btn) {
+        btn.addEventListener('click', showDownloadToast);
+      }
+    });
+
+    // Animated typing status in terminal
+    const statusLines = [
+      'ML Kit OCR Fast-Path Ready',
+      'Smart Vertical Chat Tracker: ON',
+      'Auto-Paste Confirmation: VERIFIED',
+      'Watchdog Stability Guard: ACTIVE',
+      'Ready to download base.apk ⚡'
+    ];
+    const typedEl = document.getElementById('typedStatus');
+    let lineIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+
+    function typeLoop() {
+      if (!typedEl) return;
+      const current = statusLines[lineIdx];
+      if (!deleting) {
+        charIdx++;
+        typedEl.textContent = current.slice(0, charIdx);
+        if (charIdx >= current.length) {
+          deleting = true;
+          setTimeout(typeLoop, 1500);
+          return;
         }
-
-        // 2. دالة توليد كود نادر (5 أحرف وأرقام عشوائية)
-        function generateUniqueId() {
-            const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-            let result = '';
-            for (let i = 0; i < 5; i++) {
-                result += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
-            return result;
+        setTimeout(typeLoop, 45);
+      } else {
+        charIdx--;
+        typedEl.textContent = current.slice(0, charIdx);
+        if (charIdx <= 0) {
+          deleting = false;
+          lineIdx = (lineIdx + 1) % statusLines.length;
+          setTimeout(typeLoop, 300);
+          return;
         }
+        setTimeout(typeLoop, 24);
+      }
+    }
+    typeLoop();
 
-        // 3. برمجة زر الإنشاء
-        document.getElementById('generateBtn')?.addEventListener('click', async () => {
-            const longUrl = document.getElementById('longUrl').value.trim();
-            
-            if (!longUrl || !longUrl.match(/^https?:\/\/.+/)) {
-                alert("يرجى إدخال رابط صحيح يبدأ بـ http:// أو https://");
-                return;
-            }
+    // Interactive particle network background
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    let particles = [];
+    let animId = null;
 
-            // إخفاء النتيجة السابقة إن وجدت وتشغيل الأنيميشن
-            document.getElementById('resultBox').style.display = 'none';
-            document.getElementById('loading').style.display = 'block';
-            document.getElementById('generateBtn').disabled = true;
+    function resizeCanvas() {
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
 
-            const newId = generateUniqueId();
-
-            try {
-                // حفظ الرابط في فايربيس
-                await set(ref(db, 'short_urls/' + newId), {
-                    originalUrl: longUrl,
-                    createdAt: new Date().toISOString()
-                });
-
-                // دمج الدومين الحقيقي مع الكود القصير
-                const finalShortUrl = `${myCustomDomain}/?id=${newId}`;
-
-                // عرض النتيجة
-                document.getElementById('shortUrl').value = finalShortUrl;
-                
-                setTimeout(() => {
-                    document.getElementById('loading').style.display = 'none';
-                    document.getElementById('resultBox').style.display = 'block';
-                    document.getElementById('generateBtn').disabled = false;
-                    document.getElementById('longUrl').value = ''; // تفريغ الحقل
-                }, 800); // تأخير بسيط لمحاكاة المعالجة وإعطاء طابع احترافي
-
-            } catch (error) {
-                console.error(error);
-                alert("حدث خطأ أثناء الاتصال بقاعدة البيانات. تأكد من إعدادات Rules في Firebase.");
-                document.getElementById('loading').style.display = 'none';
-                document.getElementById('generateBtn').disabled = false;
-            }
+    function initParticles() {
+      if (!canvas) return;
+      const count = Math.min(58, Math.max(24, Math.floor((window.innerWidth * window.innerHeight) / 22000)));
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.48,
+          vy: (Math.random() - 0.5) * 0.48,
+          r: Math.random() * 2 + 1,
+          color: i % 3 === 0 ? '#00E5FF' : (i % 3 === 1 ? '#C084FC' : '#00E676')
         });
+      }
+    }
 
-        // 4. برمجة زر النسخ مع تأثيرات حركية
-        document.getElementById('copyBtn')?.addEventListener('click', () => {
-            const shortUrlInput = document.getElementById('shortUrl');
-            shortUrlInput.select();
-            shortUrlInput.setSelectionRange(0, 99999); // لدعم الهواتف المحمولة
-            
-            navigator.clipboard.writeText(shortUrlInput.value).then(() => {
-                const btn = document.getElementById('copyBtn');
-                const originalText = btn.innerText;
-                const originalBg = btn.style.background;
+    function drawParticles() {
+      if (!ctx || !canvas) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-                btn.innerText = "تم النسخ بنجاح ✔";
-                btn.style.background = "linear-gradient(90deg, #f2994a 0%, #f2c94c 100%)";
-                btn.style.boxShadow = "0 10px 20px rgba(242, 201, 76, 0.4)";
-                
-                setTimeout(() => {
-                    btn.innerText = "نسخ الرابط";
-                    btn.style.background = originalBg;
-                    btn.style.boxShadow = "0 10px 20px rgba(56, 239, 125, 0.3)";
-                }, 2500);
-            });
-        });
-    </script>
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = 0.7;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 125) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = p.color;
+            ctx.globalAlpha = (1 - dist / 125) * 0.16;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      ctx.globalAlpha = 1;
+      animId = requestAnimationFrame(drawParticles);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initParticles();
+    });
+
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      initParticles();
+      if (animId) cancelAnimationFrame(animId);
+      drawParticles();
+    });
+  </script>
 </body>
 </html>
